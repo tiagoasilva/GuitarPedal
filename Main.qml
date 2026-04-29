@@ -21,26 +21,69 @@ Window {
         anchors.topMargin: 17
         anchors.bottomMargin: 17
 
-        Image {
+        component ScrewImage: Image {
             source: "assets/Screw.png"
+        }
+
+        ScrewImage {
             anchors.top: parent.top
             anchors.left: parent.left
         }
-        Image {
-            source: "assets/Screw.png"
+        ScrewImage {
             anchors.top: parent.top
             anchors.right: parent.right
         }
-        Image {
-            source: "assets/Screw.png"
+        ScrewImage {
             anchors.bottom: parent.bottom
             anchors.left: parent.left
         }
-        Image {
-            source: "assets/Screw.png"
+        ScrewImage {
             anchors.bottom: parent.bottom
             anchors.right: parent.right
         }
 
+        FontLoader {
+            id: russoFontLoader
+            source: "fonts/RussoOne-Regular.ttf"
+        }
+
+        FontLoader {
+            id: prismaFontLoader
+            source: "fonts/Prisma.ttf"
+        }
+
+        component InfoText: Column {
+            id: infoLabel
+            spacing: 5
+
+            property alias text: label.text
+            property alias font: label.font
+            property int lineWidth: 200
+            property int lineHeight: 2
+            property color lineColor: "#191919"
+
+            anchors.top: parent.verticalCenter
+            anchors.topMargin: 16
+            anchors.horizontalCenter: parent.horizontalCenter
+
+            Rectangle {
+                width: infoLabel.lineWidth
+                height: infoLabel.lineHeight
+                color: infoLabel.lineColor
+            }
+
+            Text {
+                id: label
+                text: qsTr("TIME BLENDER")
+                font.pixelSize: 18
+                anchors.horizontalCenter: parent.horizontalCenter
+            }
+
+            Rectangle {
+                width: infoLabel.lineWidth
+                height: infoLabel.lineHeight
+                color: infoLabel.lineColor
+            }
+        }
     }
 }
